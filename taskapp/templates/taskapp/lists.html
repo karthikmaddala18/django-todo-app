@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django To-do Lists</title>
+</head>
+<body>
+
+<h1>Django To-do Lists</h1>
+
+<h2>All my lists</h2>
+
+<ul>
+    {% for list in lists %}
+        <li>
+            <a href="{% url 'edit_list' list.id %}">
+                {{ list.name }}
+            </a>
+        </li>
+    {% empty %}
+        <li>No lists available.</li>
+    {% endfor %}
+</ul>   
+
+</body>
+</html>

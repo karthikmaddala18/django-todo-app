@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django To-do Lists</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        font-family: Arial;
+        padding: 50px;
+        background: #f5f5f5;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+    }
+
+    .task-form {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    .task-form input {
+        flex: 1;
+        padding: 10px;
+        border: 2px solid #333;
+        border-radius: 5px;
+    }
+
+    .task-form button {
+        background-color: #f4c542;
+        border: none;
+        padding: 10px 20px;
+        font-weight: bold;
+        cursor: pointer;
+        color: black;
+        border-radius: 5px;
+    }
+
+    .task-form button:hover {
+        opacity: 0.85;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Django To-do Lists</h1>
+
+    <h2>Edit list:</h2>
+
+    <h3>{{ todo_list.name }}</h3>
+
+    <ul>
+        {% for task in todo_list.tasks.all %}
+            <li>
+                {{ task.title }}
+                (Due {{ task.created_at|date:"l, F d" }})
+            </li>
+        {% empty %}
+            <li>No items in this list.</li>
+        {% endfor %}
+    </ul>
+
+    <form method="POST" class="task-form">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="New task">
+        <button type="submit">Add new item</button>
+        <button type="submit" formaction="#" class="delete-btn">Delete this list</button>
+    </form>
+
+</div>
+
+</body>
+</html>

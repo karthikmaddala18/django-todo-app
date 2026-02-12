@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django To-do Lists</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 50px;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        h2 {
+            margin-top: 40px;
+        }
+
+        button {
+            background-color: #f4c542;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 20px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Django To-do Lists</h1>
+
+<h2>Edit list:</h2>
+
+<h3>{{ todo_list.name }}</h3>
+
+<ul>
+    {% for task in todo_list.tasks.all %}
+        <li>
+            {{ task.title }}
+            {% if task.created_at %}
+                (Due {{ task.created_at|date:"l, F d" }})
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No items in this list</li>
+    {% endfor %}
+</ul>
+
+<button>Add a new item</button>
+<button>Delete this list</button>
+
+</body>
+</html>
